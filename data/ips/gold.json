@@ -1,0 +1,14 @@
+{
+  "sample_ips_a.txt": [
+    {"type": "max_issuer_weight", "value": 0.05},
+    {"type": "max_sector_weight", "value": 0.25},
+    {"type": "min_cash", "value": 0.02},
+    {"type": "prohibited_issuers", "value": ["BTI", "MO", "PM"]}
+  ],
+  "sample_ips_b.txt": [
+    {"type": "max_issuer_weight", "value": 0.04},
+    {"type": "max_sector_weight", "value": 0.20},
+    {"type": "min_cash", "value": 0.03},
+    {"type": "prohibited_issuers", "value": ["MO", "PM"]}
+  ]
+}
