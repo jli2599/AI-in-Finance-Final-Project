@@ -1,0 +1,88 @@
+snapshot_id,policy_id,status,rule,detail,review_state
+SNAP-001,IPS-01,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-002,IPS-01,FLAGGED,issuer_concentration,AAPL issuer weight 17.00% exceeds 12.00%,PENDING_HUMAN_REVIEW
+SNAP-002,IPS-01,FLAGGED,sector_concentration,Technology sector weight 32.40% exceeds 30.00%,PENDING_HUMAN_REVIEW
+SNAP-003,IPS-01,FLAGGED,sector_concentration,Technology sector weight 35.00% exceeds 30.00%,PENDING_HUMAN_REVIEW
+SNAP-004,IPS-01,FLAGGED,minimum_cash,Cash 2.00% below minimum 3.00%,PENDING_HUMAN_REVIEW
+SNAP-005,IPS-01,FLAGGED,prohibited_holding,Prohibited holding XOM detected,PENDING_HUMAN_REVIEW
+SNAP-006,IPS-01,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-007,IPS-01,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-008,IPS-01,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-009,IPS-02,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-010,IPS-02,FLAGGED,issuer_concentration,AAPL issuer weight 20.00% exceeds 15.00%,PENDING_HUMAN_REVIEW
+SNAP-011,IPS-02,FLAGGED,sector_concentration,Technology sector weight 40.00% exceeds 35.00%,PENDING_HUMAN_REVIEW
+SNAP-012,IPS-02,FLAGGED,minimum_cash,Cash 4.00% below minimum 5.00%,PENDING_HUMAN_REVIEW
+SNAP-013,IPS-02,FLAGGED,prohibited_holding,Prohibited holding META detected,PENDING_HUMAN_REVIEW
+SNAP-014,IPS-02,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-015,IPS-02,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-016,IPS-02,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-017,IPS-03,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-018,IPS-03,FLAGGED,issuer_concentration,AAPL issuer weight 23.00% exceeds 18.00%,PENDING_HUMAN_REVIEW
+SNAP-019,IPS-03,FLAGGED,sector_concentration,Technology sector weight 45.00% exceeds 40.00%,PENDING_HUMAN_REVIEW
+SNAP-020,IPS-03,FLAGGED,minimum_cash,Cash 3.00% below minimum 4.00%,PENDING_HUMAN_REVIEW
+SNAP-021,IPS-03,FLAGGED,prohibited_holding,Prohibited holding CAT detected,PENDING_HUMAN_REVIEW
+SNAP-022,IPS-03,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-023,IPS-03,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-024,IPS-03,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-025,IPS-04,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-026,IPS-04,FLAGGED,issuer_concentration,AAPL issuer weight 25.00% exceeds 20.00%,PENDING_HUMAN_REVIEW
+SNAP-027,IPS-04,FLAGGED,issuer_concentration,AAPL issuer weight 25.00% exceeds 20.00%,PENDING_HUMAN_REVIEW
+SNAP-027,IPS-04,FLAGGED,issuer_concentration,MSFT issuer weight 25.00% exceeds 20.00%,PENDING_HUMAN_REVIEW
+SNAP-027,IPS-04,FLAGGED,sector_concentration,Technology sector weight 50.00% exceeds 45.00%,PENDING_HUMAN_REVIEW
+SNAP-028,IPS-04,FLAGGED,minimum_cash,Cash 5.00% below minimum 6.00%,PENDING_HUMAN_REVIEW
+SNAP-029,IPS-04,FLAGGED,prohibited_holding,Prohibited holding NVDA detected,PENDING_HUMAN_REVIEW
+SNAP-030,IPS-04,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-031,IPS-04,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-032,IPS-04,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-033,IPS-05,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-034,IPS-05,FLAGGED,issuer_concentration,AAPL issuer weight 30.00% exceeds 25.00%,PENDING_HUMAN_REVIEW
+SNAP-035,IPS-05,FLAGGED,sector_concentration,Technology sector weight 55.00% exceeds 50.00%,PENDING_HUMAN_REVIEW
+SNAP-036,IPS-05,FLAGGED,minimum_cash,Cash 1.00% below minimum 2.00%,PENDING_HUMAN_REVIEW
+SNAP-037,IPS-05,FLAGGED,prohibited_holding,Prohibited holding JPM detected,PENDING_HUMAN_REVIEW
+SNAP-038,IPS-05,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-039,IPS-05,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-040,IPS-05,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-041,IPS-06,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-042,IPS-06,FLAGGED,issuer_concentration,AAPL issuer weight 35.00% exceeds 30.00%,PENDING_HUMAN_REVIEW
+SNAP-043,IPS-06,FLAGGED,sector_concentration,Technology sector weight 60.00% exceeds 55.00%,PENDING_HUMAN_REVIEW
+SNAP-044,IPS-06,FLAGGED,minimum_cash,Cash 6.00% below minimum 7.00%,PENDING_HUMAN_REVIEW
+SNAP-045,IPS-06,FLAGGED,prohibited_holding,Prohibited holding GOOGL detected,PENDING_HUMAN_REVIEW
+SNAP-046,IPS-06,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-047,IPS-06,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-048,IPS-06,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-049,IPS-07,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-050,IPS-07,FLAGGED,issuer_concentration,AAPL issuer weight 19.00% exceeds 14.00%,PENDING_HUMAN_REVIEW
+SNAP-051,IPS-07,FLAGGED,issuer_concentration,AAPL issuer weight 14.33% exceeds 14.00%,PENDING_HUMAN_REVIEW
+SNAP-051,IPS-07,FLAGGED,issuer_concentration,MSFT issuer weight 14.33% exceeds 14.00%,PENDING_HUMAN_REVIEW
+SNAP-051,IPS-07,FLAGGED,issuer_concentration,NVDA issuer weight 14.33% exceeds 14.00%,PENDING_HUMAN_REVIEW
+SNAP-051,IPS-07,FLAGGED,sector_concentration,Technology sector weight 43.00% exceeds 38.00%,PENDING_HUMAN_REVIEW
+SNAP-052,IPS-07,FLAGGED,minimum_cash,Cash 4.00% below minimum 5.00%,PENDING_HUMAN_REVIEW
+SNAP-053,IPS-07,FLAGGED,prohibited_holding,Prohibited holding PEP detected,PENDING_HUMAN_REVIEW
+SNAP-054,IPS-07,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-055,IPS-07,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-056,IPS-07,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-057,IPS-08,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-058,IPS-08,FLAGGED,issuer_concentration,AAPL issuer weight 27.00% exceeds 22.00%,PENDING_HUMAN_REVIEW
+SNAP-059,IPS-08,FLAGGED,sector_concentration,Technology sector weight 53.00% exceeds 48.00%,PENDING_HUMAN_REVIEW
+SNAP-060,IPS-08,FLAGGED,minimum_cash,Cash 3.00% below minimum 4.00%,PENDING_HUMAN_REVIEW
+SNAP-061,IPS-08,FLAGGED,prohibited_holding,Prohibited holding WMT detected,PENDING_HUMAN_REVIEW
+SNAP-062,IPS-08,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-063,IPS-08,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-064,IPS-08,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-065,IPS-01,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-066,IPS-01,FLAGGED,issuer_concentration,AAPL issuer weight 17.00% exceeds 12.00%,PENDING_HUMAN_REVIEW
+SNAP-066,IPS-01,FLAGGED,sector_concentration,Technology sector weight 32.40% exceeds 30.00%,PENDING_HUMAN_REVIEW
+SNAP-067,IPS-01,FLAGGED,sector_concentration,Technology sector weight 35.00% exceeds 30.00%,PENDING_HUMAN_REVIEW
+SNAP-068,IPS-01,FLAGGED,minimum_cash,Cash 2.00% below minimum 3.00%,PENDING_HUMAN_REVIEW
+SNAP-069,IPS-01,FLAGGED,prohibited_holding,Prohibited holding XOM detected,PENDING_HUMAN_REVIEW
+SNAP-070,IPS-01,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-071,IPS-01,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-072,IPS-01,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW
+SNAP-073,IPS-02,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-074,IPS-02,FLAGGED,issuer_concentration,AAPL issuer weight 20.00% exceeds 15.00%,PENDING_HUMAN_REVIEW
+SNAP-075,IPS-02,FLAGGED,sector_concentration,Technology sector weight 40.00% exceeds 35.00%,PENDING_HUMAN_REVIEW
+SNAP-076,IPS-02,FLAGGED,minimum_cash,Cash 4.00% below minimum 5.00%,PENDING_HUMAN_REVIEW
+SNAP-077,IPS-02,FLAGGED,prohibited_holding,Prohibited holding META detected,PENDING_HUMAN_REVIEW
+SNAP-078,IPS-02,COMPLIANT,none,No violations found,NO_EXCEPTION
+SNAP-079,IPS-02,DATA_EXCEPTION,data_validation,Missing security sector classification: AAPL,PENDING_HUMAN_REVIEW
+SNAP-080,IPS-02,DATA_EXCEPTION,data_validation,"Holdings do not reconcile to $1,000,000 (actual $1,090,000.00)",PENDING_HUMAN_REVIEW

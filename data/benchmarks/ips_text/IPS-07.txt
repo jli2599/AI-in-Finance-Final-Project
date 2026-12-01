@@ -1,0 +1,13 @@
+FICTIONAL INVESTMENT POLICY STATEMENT — IPS-07
+Effective date: 2026-10-01
+Portfolio: Synthetic Long-Only Equity Account 7
+Purpose: Classroom research and evaluation only; not a real client instruction.
+Universe: USD-denominated long-only common equities and cash.
+Issuer concentration: A single issuer must not exceed 14% of total portfolio market value.
+Sector concentration: No sector may exceed 38% of total portfolio market value.
+Liquidity: Cash must be at least 5% of total portfolio market value.
+Prohibited holdings: No positions in PEP are permitted.
+Threshold convention: A value exactly equal to a maximum is permitted; a value equal to the cash minimum is permitted.
+Controls: A compliance officer must approve extracted rules before activation.
+Escalation: Data exceptions or unapproved rule changes must be sent to a human reviewer.
+Scope excludes derivatives, leverage, look-through, corporate actions and trading.

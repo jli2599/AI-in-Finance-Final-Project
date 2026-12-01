@@ -1,0 +1,16 @@
+{
+  "source_filing": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000088/ge-20240402.htm",
+  "source_kind": "public SEC filing reference, not automatically parsed in this offline demo",
+  "rules_kind": "fictional educational investment mandate",
+  "initial": "FLAGGED",
+  "after_loading_filing_only": "FLAGGED",
+  "after_simulated_reviewer_classification": "COMPLIANT",
+  "policy_version_before_and_after": 1,
+  "classification_review_record": {
+    "decision": "APPROVE_CLASSIFICATION_UPDATE",
+    "before": "FLAGGED",
+    "after": "COMPLIANT"
+  },
+  "cash_funded_room_to_add_GE_USD": 500000.0,
+  "does_not_claim_real_GE_compliance_breach": true
+}

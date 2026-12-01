@@ -1,0 +1,258 @@
+{
+  "baseline_keyword": {
+    "n": 30,
+    "tp": 10,
+    "fp": 5,
+    "fn": 5,
+    "tn": 10,
+    "event_precision": 0.6667,
+    "event_recall": 0.6667,
+    "event_f1": 0.6667,
+    "type_precision": 0.6667,
+    "type_recall": 0.6667
+  },
+  "keyword_elapsed_seconds": 0.0,
+  "examples": [
+    {
+      "id": "ge_official_excerpt",
+      "source_kind": "public_sec_short_excerpt",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": [
+        "spin_off"
+      ]
+    },
+    {
+      "id": "3m_official_excerpt",
+      "source_kind": "public_sec_short_excerpt",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": [
+        "spin_off"
+      ]
+    },
+    {
+      "id": "k_official_excerpt",
+      "source_kind": "public_sec_short_excerpt",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": [
+        "spin_off"
+      ]
+    },
+    {
+      "id": "synthetic_4",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": [
+        "spin_off"
+      ]
+    },
+    {
+      "id": "synthetic_5",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "divestiture"
+      ],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_6",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "merger"
+      ],
+      "detected_types": [
+        "merger"
+      ]
+    },
+    {
+      "id": "synthetic_7",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "merger"
+      ],
+      "detected_types": [
+        "merger"
+      ]
+    },
+    {
+      "id": "synthetic_8",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_9",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "divestiture"
+      ],
+      "detected_types": [
+        "divestiture"
+      ]
+    },
+    {
+      "id": "synthetic_10",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "divestiture"
+      ],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_11",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "merger"
+      ],
+      "detected_types": [
+        "merger"
+      ]
+    },
+    {
+      "id": "synthetic_12",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "business_change"
+      ],
+      "detected_types": [
+        "business_change"
+      ]
+    },
+    {
+      "id": "synthetic_13",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "business_change"
+      ],
+      "detected_types": [
+        "business_change"
+      ]
+    },
+    {
+      "id": "synthetic_14",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_15",
+      "source_kind": "synthetic",
+      "expected_types": [
+        "spin_off"
+      ],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_16",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_17",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_18",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_19",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_20",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": [
+        "merger"
+      ]
+    },
+    {
+      "id": "synthetic_21",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": [
+        "merger"
+      ]
+    },
+    {
+      "id": "synthetic_22",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": [
+        "spin_off"
+      ]
+    },
+    {
+      "id": "synthetic_23",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": [
+        "divestiture"
+      ]
+    },
+    {
+      "id": "synthetic_24",
+      "source_kind": "synthetic_adversarial",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_25",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": [
+        "business_change"
+      ]
+    },
+    {
+      "id": "synthetic_26",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_27",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_28",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_29",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    },
+    {
+      "id": "synthetic_30",
+      "source_kind": "synthetic",
+      "expected_types": [],
+      "detected_types": []
+    }
+  ],
+  "assumptions": "Constructed 30-case set; three short SEC excerpts, 27 synthetic. Not held-out real filings."
+}

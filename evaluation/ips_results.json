@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "documents": 8,
+    "fields": 32,
+    "correct_fields": 32,
+    "field_accuracy": 1.0,
+    "misses": [],
+    "scope": "Eight similarly formatted synthetic IPS documents; not generalization to real policy language"
+  },
+  "cases": [
+    {
+      "document": "IPS-01",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.12
+    },
+    {
+      "document": "IPS-01",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.3
+    },
+    {
+      "document": "IPS-01",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.03
+    },
+    {
+      "document": "IPS-01",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "XOM"
+      ]
+    },
+    {
+      "document": "IPS-02",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.15
+    },
+    {
+      "document": "IPS-02",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.35
+    },
+    {
+      "document": "IPS-02",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.05
+    },
+    {
+      "document": "IPS-02",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "META"
+      ]
+    },
+    {
+      "document": "IPS-03",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.18
+    },
+    {
+      "document": "IPS-03",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.4
+    },
+    {
+      "document": "IPS-03",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.04
+    },
+    {
+      "document": "IPS-03",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "CAT"
+      ]
+    },
+    {
+      "document": "IPS-04",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.2
+    },
+    {
+      "document": "IPS-04",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.45
+    },
+    {
+      "document": "IPS-04",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.06
+    },
+    {
+      "document": "IPS-04",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "NVDA"
+      ]
+    },
+    {
+      "document": "IPS-05",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.25
+    },
+    {
+      "document": "IPS-05",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.5
+    },
+    {
+      "document": "IPS-05",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.02
+    },
+    {
+      "document": "IPS-05",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "JPM"
+      ]
+    },
+    {
+      "document": "IPS-06",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.3
+    },
+    {
+      "document": "IPS-06",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.55
+    },
+    {
+      "document": "IPS-06",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.07
+    },
+    {
+      "document": "IPS-06",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "GOOGL"
+      ]
+    },
+    {
+      "document": "IPS-07",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.14
+    },
+    {
+      "document": "IPS-07",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.38
+    },
+    {
+      "document": "IPS-07",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.05
+    },
+    {
+      "document": "IPS-07",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "PEP"
+      ]
+    },
+    {
+      "document": "IPS-08",
+      "field": "max_issuer_weight",
+      "correct": true,
+      "extracted": 0.22
+    },
+    {
+      "document": "IPS-08",
+      "field": "max_sector_weight",
+      "correct": true,
+      "extracted": 0.48
+    },
+    {
+      "document": "IPS-08",
+      "field": "min_cash",
+      "correct": true,
+      "extracted": 0.04
+    },
+    {
+      "document": "IPS-08",
+      "field": "prohibited_issuers",
+      "correct": true,
+      "extracted": [
+        "WMT"
+      ]
+    }
+  ]
+}

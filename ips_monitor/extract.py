@@ -14,6 +14,7 @@ PATTERNS = [
     ("min_cash", re.compile(r"(?:minimum cash|cash[^.]*?at least)[^.]*?" + PCT, re.I)),
 ]
 PROHIBITED = re.compile(r"shall not hold securities of the following issuers:\s*([A-Z0-9 ,.]+)", re.I)
+PROHIBITED_ALT = re.compile(r"(?:no positions? in|do not hold|must not invest in)\s+([A-Z]{1,5}(?:\s*,\s*[A-Z]{1,5})*)\s*(?:are permitted|is permitted|\.|$)", re.I)
 
 
 def _sentences(text):
@@ -41,7 +42,7 @@ def extract_rules(text, source_doc):
                     "source_doc": source_doc,
                     "extractor": "regex_baseline",
                 })
-        m = PROHIBITED.search(clause)
+        m = PROHIBITED.search(clause) or PROHIBITED_ALT.search(clause)
         if m:
             tickers = [t.strip(" .").upper() for t in m.group(1).split(",") if t.strip(" .")]
             candidates.append({

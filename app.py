@@ -13,6 +13,10 @@ from app_services.policies import document_text, candidates, validate_rule
 from app_services.compliance import evaluate
 from app_services.sec import recent_filings, download_filing, screen_document, local_ollama_extract
 from app_services.sec_local import INBOX, scan_local_filings, normalize_cik
+from app_services.llm import extract_ips_drafts
+from app_services.impact import (client_report, with_approved_classifications, max_cash_funded_purchase,
+                                 explain_alert, approve_issuer_classification)
+from app_services.sec_cases import load_reference_alerts, download_reference_files
 
 st.set_page_config(page_title='Investment Compliance Console', page_icon='📊', layout='wide')
 st.title('Investment Compliance & SEC Intelligence')
@@ -52,6 +56,7 @@ with st.sidebar:
 
 policy = state['policies'][client['policy_id']]
 snapshot = read_json(DATA / 'portfolios' / client['portfolio'])
+snapshot = with_approved_classifications(snapshot, state.get('issuer_profiles', {}))
 report = evaluate(snapshot, policy['rules'])
 
 
@@ -72,6 +77,7 @@ tabs = st.tabs(['Portfolios', 'Policies & Documents', 'SEC Alerts & Screening', 
 
 with tabs[0]:
     st.subheader(f'{selected_name} — portfolio')
+    st.caption(f'Historical demonstration snapshot: {snapshot["as_of"]}. Holdings, prices and client mandate are fictional.')
     m1, m2, m3, m4 = st.columns(4)
     m1.metric('Illustrative NAV', f'${report["nav"]:,.0f}')
     m2.metric('Cash weight', f'{report["cash_weight"]:.1%}' if report['cash_weight'] is not None else 'Unknown')
@@ -122,23 +128,52 @@ with tabs[0]:
         st.markdown('**Sector-specific issuer exception:** “The default issuer limit is 8%, but technology issuers have a stricter 4.5% limit.” Each position must be checked against the correct sector limit.')
         st.caption('These examples are supported by the deterministic engine and seeded into different demo client policies. They are illustrative client instructions, not universally applicable regulations. The regex document extractor does not automatically understand all such clauses; an analyst can add them as structured draft rules.')
     st.info('Missing/stale financial data produce DATA_ISSUE; even a suspected restriction breach cannot be treated as a confirmed automated conclusion without valid inputs.')
+    st.divider()
+    st.markdown('**Room to add — cash-funded purchase simulation**')
+    st.caption('This does not recommend a security or execute a trade. It computes capacity under ALL active hard rules, using available cash and approved issuer classifications.')
+    purchase_choices = [w for w in state['watchlist'] if w.get('ticker')]
+    if purchase_choices:
+        selected = st.selectbox('Candidate issuer', purchase_choices,
+                                format_func=lambda w:f'{w["name"]} ({w["ticker"]})',key='buying_room_company')
+        profile = state.get('issuer_profiles', {}).get(selected['ticker'].upper())
+        if not profile or profile.get('approved') is not True:
+            st.warning('No approved issuer classification. Cannot compute reliable eligibility or buying room; a reviewer must verify the issuer first.')
+        else:
+            buying_room = max_cash_funded_purchase(snapshot, policy['rules'], selected['ticker'],
+                selected['ticker'], profile['sector'], profile['business_activities'])
+            amount = buying_room.get('max_purchase_usd')
+            if amount is None: st.warning(buying_room['reason'])
+            else: st.metric('Maximum illustrative purchase', f'${amount:,.2f}')
+            st.caption(buying_room.get('reason','') + ' · Cash-funded only; fixed illustrative prices, no fees, slippage, or market impact.')
+            st.write('Approved issuer reference:', profile.get('business_activities', []), '/', profile.get('sector',''))
 
 with tabs[1]:
     st.subheader('Policy document upload & controlled revisions')
     doc = st.file_uploader('New IPS or guideline (TXT, HTML, PDF, DOCX)', type=['txt','html','htm','pdf','docx'])
+    use_ips_llm = st.checkbox('Use optional LLM to propose IPS rules (requires local Ollama)',value=False)
     if doc is not None and st.button('Extract draft restrictions'):
         try:
             doc_text = document_text(doc.name, doc.getvalue())
-            extracted, unsupported = candidates(doc_text, doc.name)
+            if use_ips_llm:
+                extraction = extract_ips_drafts(doc_text, doc.name, model=model)
+                extracted = extraction['rules']; unsupported = []
+                if extraction['rejected']:
+                    st.warning('Rejected ungrounded or unsupported model outputs:')
+                    st.json(extraction['rejected'])
+                if extraction['uncertain_clauses']:
+                    st.info('Clauses requiring manual interpretation:')
+                    st.json(extraction['uncertain_clauses'])
+            else:
+                extracted, unsupported = candidates(doc_text, doc.name)
             if unsupported:
                 st.error('Some source citations could not be verified. Draft was not saved.')
             elif not extracted:
-                st.warning('No supported baseline rules found. Try a plain-language draft or copy the current policy and edit it manually.')
+                st.warning('No verified supported draft rules extracted. Try simpler wording or create a manual amendment; no active policy has changed.')
             else:
                 policy_draft(extracted, doc.name, doc_text)
-                st.success(f'{len(extracted)} candidate rules extracted with regex. Review before approval.')
+                st.success(f'{len(extracted)} unapproved candidate rules saved using ' + ('local LLM' if use_ips_llm else 'regex baseline') + '. Human verification required.')
         except Exception as exc:
-            st.error(f'Unable to read document: {exc}')
+            st.error(f'Document extraction unavailable: {exc}. Active rules remain unchanged.')
     st.markdown('**Active approved policy**')
     st.dataframe(pd.DataFrame([{'ID':r['id'], 'Type':r['type'], 'Value':pretty(r['value']),
                                'Evidence / rationale':r.get('clause_text','')} for r in policy['rules']]),
@@ -192,6 +227,22 @@ with tabs[1]:
 with tabs[2]:
     st.subheader('SEC document screening & analyst watchlist')
     st.caption('A filing or keyword hit creates an investigation task, NOT an automatic eligibility decision.')
+    st.markdown('**Historical SEC evidence (three real public transaction references)**')
+    st.caption('References are official SEC URLs, but loading them does not parse or download the original filing. Use the separate download control for authentic full text.')
+    if st.button('Load three documented SEC event references (offline)'):
+        ids=load_reference_alerts(state, DATA, actor)
+        save_state(state)
+        st.success(f'{len(ids)} reference alert(s) added. Each still requires source verification and human review.')
+    with st.expander('Download original SEC HTML filings into local inbox (internet required)'):
+        sec_email = st.text_input('Contact email for SEC User-Agent', value='', key='sec_download_email')
+        if st.button('Download the three SEC documents'):
+            try:
+                outcomes = download_reference_files(DATA, INBOX, sec_email.strip())
+                st.dataframe(pd.DataFrame(outcomes),hide_index=True,use_container_width=True)
+                append_event(state,actor,'sec_case_download_attempt',{'results':outcomes})
+                save_state(state)
+            except Exception as exc:
+                st.error(f'Unable to download: {exc}')
     st.markdown('**Companies to monitor**')
     if state['watchlist']:
         st.dataframe(pd.DataFrame([{'Company':w['name'],'Ticker':w.get('ticker',''),
@@ -306,6 +357,13 @@ with tabs[2]:
                 st.markdown(f'[Open public SEC reference]({event["source_url"]})')
             if event.get('evidence'):
                 st.json(event['evidence'])
+            impact = explain_alert(state, event, DATA)
+            if impact['affected_portfolios']:
+                st.write('Potentially affected client portfolios:')
+                st.dataframe(pd.DataFrame(impact['affected_portfolios']),use_container_width=True,hide_index=True)
+            else:
+                st.caption('No matching held security in synthetic portfolios. Watchlist review only.')
+            st.caption('Preliminary filing flag: no automatic business-classification or eligibility changes.')
             st.caption('Review source authenticity, event status and portfolio policy before any change.')
     with st.expander('Historical public filing examples (reference links, not scanned)'):
         for event in read_json(DATA/'watchlist'/'events_seed.json', []):
@@ -329,22 +387,58 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader('Exception reviews & audit history')
-    st.warning('Reviewer names are self-entered. This is a classroom demonstration, not secure authorization.')
-    all_alerts = read_json(DATA/'watchlist'/'events_seed.json', []) + state.get('alerts',[])
+    st.warning('Reviewer names are self-entered. This is a classroom demonstration, NOT secure authentication or production authorization.')
+    all_alerts = state.get('alerts', [])
     if all_alerts:
-        alert = st.selectbox('Case', all_alerts, format_func=lambda a:f'{a["id"]}: {a.get("company","Unknown")}')
-        decision = st.selectbox('Disposition',
-                                ['NEEDS_MORE_EVIDENCE','NO_POLICY_IMPACT','ESCALATE_FOR_POLICY_REVIEW','REJECT_FALSE_POSITIVE'])
-        note = st.text_area('Reviewer rationale')
-        if st.button('Record review decision'):
+        alert = st.selectbox('SEC case', all_alerts, format_func=lambda a:f'{a["id"]}: {a.get("company","Unknown")}')
+        st.write('Source kind:', alert.get('source_kind','unknown'), '· Review status:', alert.get('review_status','PENDING'))
+        if alert.get('source_url'):
+            st.link_button('Read original SEC source', alert['source_url'])
+        st.write(alert.get('evidence_note',''))
+        impact = explain_alert(state, alert, DATA)
+        if impact['affected_portfolios']:
+            st.dataframe(pd.DataFrame(impact['affected_portfolios']),hide_index=True,use_container_width=True)
+        else:
+            st.info('Watchlist-only event; no current portfolio holds the watched ticker.')
+        option = st.radio('Review outcome', ['NO_POLICY_IMPACT','NEEDS_MORE_EVIDENCE',
+                    'ESCALATE_FOR_POLICY_REVIEW','REJECT_FALSE_POSITIVE','APPROVE_ISSUER_CLASSIFICATION'],
+                    horizontal=False, key='review_decision')
+        note = st.text_area('Reviewer rationale (required)')
+        if option=='APPROVE_ISSUER_CLASSIFICATION':
+            st.caption('This updates the DEMO issuer reference data only. It does NOT edit the client IPS or authorize a trade.')
+            ticker = impact['ticker']
+            st.write('Matched ticker:', ticker or '(missing)')
+            profile = state.get('issuer_profiles',{}).get(ticker.upper(),{}) if ticker else {}
+            sectors = ['Industrials','Information Technology','Health Care','Consumer Staples','Financials','Energy','Utilities','Other']
+            sector = st.selectbox('Verified issuer sector', sectors,
+                        index=sectors.index(profile.get('sector')) if profile.get('sector') in sectors else 0)
+            activities_txt = st.text_input('Verified business activity tags (comma-separated)',
+                       value=','.join(profile.get('business_activities',['aerospace'])) if profile else 'aerospace')
+            evidence_checked=st.checkbox('I opened and verified the original SEC source and independently verified this classification (demo acknowledgement)')
+            if st.button('Approve classification and recheck portfolios', type='primary'):
+                try:
+                    review=approve_issuer_classification(state, alert['id'], ticker, sector,
+                       [x.strip() for x in activities_txt.split(',') if x.strip()],actor,note.strip(),
+                       evidence_checked,DATA)
+                    save_state(state)
+                    st.success('Demo classification approved; existing policy rules unchanged.')
+                    st.json({'before':review['before'], 'after':review['after']})
+                except Exception as exc:
+                    st.error(f'Approval blocked: {exc}')
+        elif st.button('Record investigation disposition'):
             if not note.strip():
-                st.error('A rationale is required.')
+                st.error('A review rationale is required.')
+            elif alert.get('review_status') not in ('PENDING','NEEDS_MORE_EVIDENCE'):
+                st.error('This case is already closed; no silent overwrite permitted.')
             else:
-                state.setdefault('reviews',[]).append({'alert_id':alert['id'], 'decision':decision,
-                    'reviewer':actor, 'note':note, 'time':datetime.now(timezone.utc).isoformat()})
-                append_event(state, actor, 'alert_reviewed',{'id':alert['id'],'decision':decision})
+                alert['review_status']=option
+                state.setdefault('reviews',[]).append({'alert_id':alert['id'],'decision':option,
+                       'reviewer':actor,'note':note,'time':datetime.now(timezone.utc).isoformat()})
+                append_event(state,actor,'alert_reviewed',{'id':alert['id'],'decision':option})
                 save_state(state)
-                st.success('Review recorded. No issuer classification or active policy changed.')
+                st.success('Investigation recorded. Approved classifications and policies unchanged.')
+    else:
+        st.info('No SEC alerts yet. Use the SEC Alerts tab to load historical references or scan real files.')
     st.markdown('**Review decisions**')
     st.dataframe(pd.DataFrame(state.get('reviews', [])), hide_index=True, use_container_width=True)
     st.markdown('**Audit events**')

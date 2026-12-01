@@ -1,0 +1,781 @@
+{
+  "summary": {
+    "cases": 80,
+    "exact_matches": 80,
+    "accuracy": 1.0,
+    "expected_counts": {
+      "COMPLIANT": 20,
+      "FLAGGED": 40,
+      "DATA_ISSUE": 20
+    },
+    "actual_counts": {
+      "COMPLIANT": 20,
+      "FLAGGED": 40,
+      "DATA_ISSUE": 20
+    },
+    "disagreements": [],
+    "scope": "80 synthetic scenarios with pre-labeled expected statuses; not independent real-client validation"
+  },
+  "cases": [
+    {
+      "snapshot_id": "SNAP-001",
+      "policy_id": "IPS-01",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-002",
+      "policy_id": "IPS-01",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-003",
+      "policy_id": "IPS-01",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-004",
+      "policy_id": "IPS-01",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-005",
+      "policy_id": "IPS-01",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-006",
+      "policy_id": "IPS-01",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-007",
+      "policy_id": "IPS-01",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-008",
+      "policy_id": "IPS-01",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-009",
+      "policy_id": "IPS-02",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-010",
+      "policy_id": "IPS-02",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-011",
+      "policy_id": "IPS-02",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-012",
+      "policy_id": "IPS-02",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-013",
+      "policy_id": "IPS-02",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-014",
+      "policy_id": "IPS-02",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-015",
+      "policy_id": "IPS-02",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-016",
+      "policy_id": "IPS-02",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-017",
+      "policy_id": "IPS-03",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-018",
+      "policy_id": "IPS-03",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-019",
+      "policy_id": "IPS-03",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-020",
+      "policy_id": "IPS-03",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-021",
+      "policy_id": "IPS-03",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-022",
+      "policy_id": "IPS-03",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-023",
+      "policy_id": "IPS-03",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-024",
+      "policy_id": "IPS-03",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-025",
+      "policy_id": "IPS-04",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-026",
+      "policy_id": "IPS-04",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-027",
+      "policy_id": "IPS-04",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-028",
+      "policy_id": "IPS-04",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-029",
+      "policy_id": "IPS-04",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-030",
+      "policy_id": "IPS-04",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-031",
+      "policy_id": "IPS-04",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-032",
+      "policy_id": "IPS-04",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-033",
+      "policy_id": "IPS-05",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-034",
+      "policy_id": "IPS-05",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-035",
+      "policy_id": "IPS-05",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-036",
+      "policy_id": "IPS-05",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-037",
+      "policy_id": "IPS-05",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-038",
+      "policy_id": "IPS-05",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-039",
+      "policy_id": "IPS-05",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-040",
+      "policy_id": "IPS-05",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-041",
+      "policy_id": "IPS-06",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-042",
+      "policy_id": "IPS-06",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-043",
+      "policy_id": "IPS-06",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-044",
+      "policy_id": "IPS-06",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-045",
+      "policy_id": "IPS-06",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-046",
+      "policy_id": "IPS-06",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-047",
+      "policy_id": "IPS-06",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-048",
+      "policy_id": "IPS-06",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-049",
+      "policy_id": "IPS-07",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-050",
+      "policy_id": "IPS-07",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-051",
+      "policy_id": "IPS-07",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-052",
+      "policy_id": "IPS-07",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-053",
+      "policy_id": "IPS-07",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-054",
+      "policy_id": "IPS-07",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-055",
+      "policy_id": "IPS-07",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-056",
+      "policy_id": "IPS-07",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-057",
+      "policy_id": "IPS-08",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-058",
+      "policy_id": "IPS-08",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-059",
+      "policy_id": "IPS-08",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-060",
+      "policy_id": "IPS-08",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-061",
+      "policy_id": "IPS-08",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-062",
+      "policy_id": "IPS-08",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-063",
+      "policy_id": "IPS-08",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-064",
+      "policy_id": "IPS-08",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-065",
+      "policy_id": "IPS-01",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-066",
+      "policy_id": "IPS-01",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-067",
+      "policy_id": "IPS-01",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-068",
+      "policy_id": "IPS-01",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-069",
+      "policy_id": "IPS-01",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-070",
+      "policy_id": "IPS-01",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-071",
+      "policy_id": "IPS-01",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-072",
+      "policy_id": "IPS-01",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-073",
+      "policy_id": "IPS-02",
+      "scenario": "normal",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-074",
+      "policy_id": "IPS-02",
+      "scenario": "issuer_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-075",
+      "policy_id": "IPS-02",
+      "scenario": "sector_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-076",
+      "policy_id": "IPS-02",
+      "scenario": "cash_breach",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-077",
+      "policy_id": "IPS-02",
+      "scenario": "prohibited",
+      "expected": "FLAGGED",
+      "actual": "FLAGGED",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-078",
+      "policy_id": "IPS-02",
+      "scenario": "boundary",
+      "expected": "COMPLIANT",
+      "actual": "COMPLIANT",
+      "match": true,
+      "issue_text": []
+    },
+    {
+      "snapshot_id": "SNAP-079",
+      "policy_id": "IPS-02",
+      "scenario": "missing_sector",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "AAPL: missing sector"
+      ]
+    },
+    {
+      "snapshot_id": "SNAP-080",
+      "policy_id": "IPS-02",
+      "scenario": "invalid_total",
+      "expected": "DATA_ISSUE",
+      "actual": "DATA_ISSUE",
+      "match": true,
+      "issue_text": [
+        "Holdings + cash NAV 1090000.00 does not reconcile with declared NAV 1000000.00"
+      ]
+    }
+  ]
+}

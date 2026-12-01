@@ -1,0 +1,53 @@
+{
+  "as_of": "2024-04-03",
+  "cash": 1000000.0,
+  "positions": [
+    {
+      "ticker": "GE",
+      "issuer": "GE",
+      "sector": "Industrials",
+      "quantity": 8000.0,
+      "price": 100.0,
+      "price_date": "2024-04-03",
+      "business_activities": [
+        "power_generation"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "issuer": "CAT",
+      "sector": "Industrials",
+      "quantity": 20000.0,
+      "price": 100.0,
+      "price_date": "2024-04-03",
+      "business_activities": []
+    },
+    {
+      "ticker": "MSFT",
+      "issuer": "MSFT",
+      "sector": "Information Technology",
+      "quantity": 25000.0,
+      "price": 100.0,
+      "price_date": "2024-04-03",
+      "business_activities": []
+    },
+    {
+      "ticker": "JNJ",
+      "issuer": "JNJ",
+      "sector": "Health Care",
+      "quantity": 25000.0,
+      "price": 100.0,
+      "price_date": "2024-04-03",
+      "business_activities": []
+    },
+    {
+      "ticker": "KO",
+      "issuer": "KO",
+      "sector": "Consumer Staples",
+      "quantity": 12000.0,
+      "price": 100.0,
+      "price_date": "2024-04-03",
+      "business_activities": []
+    }
+  ]
+}

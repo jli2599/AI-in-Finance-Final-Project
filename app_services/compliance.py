@@ -52,6 +52,12 @@ def evaluate(snapshot, rules, approved_exclusions=None):
     nav = total + cash
     if nav <= 0:
         errors.append('Non-positive net asset value')
+    if 'declared_nav' in snapshot:
+        declared=snapshot['declared_nav']
+        if isinstance(declared,bool) or not isinstance(declared,(int,float)) or declared<=0:
+            errors.append('Invalid declared NAV')
+        elif abs(nav-declared) > max(0.01, declared * 1e-6):
+            errors.append(f'Holdings + cash NAV {nav:.2f} does not reconcile with declared NAV {declared:.2f}')
     exposures = {k: v / nav for k, v in totals.items()} if nav > 0 else {}
     sector_weights = {k: v / nav for k, v in sectors.items()} if nav > 0 else {}
     results = []

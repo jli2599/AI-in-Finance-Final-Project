@@ -1,0 +1,98 @@
+[
+  {
+    "policy_id": "IPS-01",
+    "issuer_limit_pct": 12,
+    "sector_limit_pct": 30,
+    "min_cash_pct": 3,
+    "prohibited_tickers": [
+      "XOM"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-02",
+    "issuer_limit_pct": 15,
+    "sector_limit_pct": 35,
+    "min_cash_pct": 5,
+    "prohibited_tickers": [
+      "META"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-03",
+    "issuer_limit_pct": 18,
+    "sector_limit_pct": 40,
+    "min_cash_pct": 4,
+    "prohibited_tickers": [
+      "CAT"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-04",
+    "issuer_limit_pct": 20,
+    "sector_limit_pct": 45,
+    "min_cash_pct": 6,
+    "prohibited_tickers": [
+      "NVDA"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-05",
+    "issuer_limit_pct": 25,
+    "sector_limit_pct": 50,
+    "min_cash_pct": 2,
+    "prohibited_tickers": [
+      "JPM"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-06",
+    "issuer_limit_pct": 30,
+    "sector_limit_pct": 55,
+    "min_cash_pct": 7,
+    "prohibited_tickers": [
+      "GOOGL"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-07",
+    "issuer_limit_pct": 14,
+    "sector_limit_pct": 38,
+    "min_cash_pct": 5,
+    "prohibited_tickers": [
+      "PEP"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  },
+  {
+    "policy_id": "IPS-08",
+    "issuer_limit_pct": 22,
+    "sector_limit_pct": 48,
+    "min_cash_pct": 4,
+    "prohibited_tickers": [
+      "WMT"
+    ],
+    "effective_date": "2026-10-01",
+    "approval_status": "APPROVED_FOR_SIMULATION",
+    "reviewed_by": "Synthetic reviewer, simulated approval"
+  }
+]

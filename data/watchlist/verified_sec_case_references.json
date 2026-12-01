@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ge_2024",
+    "ticker": "GE",
+    "cik": "0000040545",
+    "event_type": "spin_off",
+    "filing_date": "2024-04-02",
+    "form": "8-K/A",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000088/ge-20240402.htm",
+    "event_description": "GE completed the GE Vernova separation on April 2, 2024.",
+    "real_world_fact_only": "Public corporate separation; does not itself imply any investment-policy breach or eligibility."
+  },
+  {
+    "id": "3m_2024",
+    "ticker": "MMM",
+    "cik": "0000066740",
+    "event_type": "spin_off",
+    "filing_date": "2024-04-01",
+    "form": "8-K",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/66740/000006674024000044/mmm-20240401.htm",
+    "event_description": "3M completed the separation of Solventum on April 1, 2024.",
+    "real_world_fact_only": "Public corporate separation; portfolio rule outcomes are fictional."
+  },
+  {
+    "id": "kellanova_2023",
+    "ticker": "K",
+    "cik": "0000055067",
+    "event_type": "spin_off",
+    "filing_date": "2023-10-02",
+    "form": "8-K",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/55067/000119312523249062/d517693d8k.htm",
+    "event_description": "Kellanova completed the WK Kellogg separation on October 2, 2023.",
+    "real_world_fact_only": "Public corporate separation; portfolio rule outcomes are fictional."
+  }
+]

@@ -17,6 +17,12 @@
       "name": "Fictional Client C",
       "portfolio": "prohibited_holding.json",
       "policy_id": "policy_c"
+    },
+    {
+      "id": "client_d",
+      "name": "Fictional Client D \u2014 GE Spin-off Demo",
+      "portfolio": "ge_spinoff_demo.json",
+      "policy_id": "policy_d"
     }
   ],
   "policies": {
@@ -149,6 +155,46 @@
           "clause_text": "Each issuer must remain below 8% NAV, but technology issuers have a tighter 4.5% cap. (Fictional demo rule)"
         }
       ]
+    },
+    "policy_d": {
+      "version": 1,
+      "approved_by": "Seeded fictitious historical teaching mandate",
+      "rules": [
+        {
+          "id": "D1",
+          "type": "max_issuer_weight",
+          "value": 0.35,
+          "clause_text": "No single issuer may exceed 35% of NAV (fictional)."
+        },
+        {
+          "id": "D2",
+          "type": "max_sector_weight",
+          "value": 0.4,
+          "clause_text": "No sector may exceed 40% of NAV (fictional)."
+        },
+        {
+          "id": "D3",
+          "type": "min_cash",
+          "value": 0.05,
+          "clause_text": "Maintain at least 5% cash (fictional)."
+        },
+        {
+          "id": "D4",
+          "type": "prohibited_issuers",
+          "value": [
+            "MO"
+          ],
+          "clause_text": "Do not hold MO (fictional)."
+        },
+        {
+          "id": "D5",
+          "type": "excluded_business_activities",
+          "value": [
+            "power_generation"
+          ],
+          "clause_text": "Do not hold an issuer classified as operating in power generation (fictional, narrowly defined demonstration rule)."
+        }
+      ]
     }
   },
   "drafts": [],
@@ -185,8 +231,48 @@
         "Kellanova",
         "Kellogg Company"
       ]
+    },
+    {
+      "id": "gev",
+      "name": "GE Vernova Inc.",
+      "ticker": "GEV",
+      "cik": "0001996810",
+      "aliases": [
+        "GE Vernova Inc."
+      ]
+    },
+    {
+      "id": "solv",
+      "name": "Solventum Corporation",
+      "ticker": "SOLV",
+      "cik": "0001964738",
+      "aliases": [
+        "Solventum Corporation"
+      ]
+    },
+    {
+      "id": "klg",
+      "name": "WK Kellogg Co",
+      "ticker": "KLG",
+      "cik": "0001959348",
+      "aliases": [
+        "WK Kellogg Co"
+      ]
     }
   ],
   "processed_local_documents": {},
-  "local_checks": []
+  "local_checks": [],
+  "issuer_profiles": {
+    "GE": {
+      "approved": true,
+      "sector": "Industrials",
+      "business_activities": [
+        "power_generation"
+      ],
+      "approved_by": "Fictional legacy classification seed",
+      "approval_time": "2024-04-01T00:00:00+00:00",
+      "data_kind": "SYNTHETIC_STALE_PRE_EVENT_CLASSIFICATION",
+      "evidence_rationale": "Fictional outdated classification deliberately seeded for demonstration; not a real current GE classification."
+    }
+  }
 }
